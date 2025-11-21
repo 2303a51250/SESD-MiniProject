@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Health Monitor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ========================================
+           SETTINGS PAGE - PREMIUM STYLING
+           Color Scheme: Grey, Black, White with Dark Mode
+           ======================================== */
+
+        :root {
+            --primary-black: #000000;
+            --secondary-black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --charcoal: #2d2d2d;
+            --medium-grey: #4a4a4a;
+            --light-grey: #7a7a7a;
+            --pale-grey: #a8a8a8;
+            --silver: #d1d1d1;
+            --off-white: #f5f5f5;
+            --pure-white: #ffffff;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9f9f9;
+            --text-primary: #1a1a1a;
+            --text-secondary: #7a7a7a;
+            --border-color: #e5e5e5;
+            --card-bg: #ffffff;
+            
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --box-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --box-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --box-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark-mode {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a2a2a;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .landing-nav {
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow-sm);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-brand i {
+            font-size: 32px;
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .nav-brand i {
+            color: var(--pure-white);
+        }
+
+        .nav-brand h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-black);
+            letter-spacing: -0.8px;
+        }
+
+        body.dark-mode .nav-brand h2 {
+            color: var(--pure-white);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-black);
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        body.dark-mode .nav-links a.active {
+            color: var(--pure-white);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .btn-link:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--charcoal);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        body.dark-mode .btn-primary {
+            background-color: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--off-white);
+            color: var(--primary-black);
+            padding: 12px 28px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .btn-secondary {
+            background-color: var(--charcoal);
+            color: var(--pure-white);
+        }
+
+        .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--error-color);
+            color: var(--pure-white);
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow-md);
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        /* ========== SETTINGS HEADER ========== */
+        .settings-container {
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            padding-bottom: 60px;
+        }
+
+        .settings-header {
+            background-color: var(--bg-secondary);
+            padding: 50px 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 50px;
+        }
+
+        .settings-header h1 {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .settings-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ========== SETTINGS CONTENT ========== */
+        .settings-content {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 48px;
+        }
+
+        /* ========== SETTINGS SIDEBAR ========== */
+        .settings-sidebar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px 0;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+            box-shadow: var(--box-shadow-sm);
+        }
+
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-link {
+            padding: 14px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 3px solid transparent;
+        }
+
+        .settings-link:hover {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .settings-link.active {
+            background-color: var(--bg-secondary);
+            color: var(--primary-black);
+            border-left-color: var(--primary-black);
+        }
+
+        body.dark-mode .settings-link.active {
+            color: var(--pure-white);
+            border-left-color: var(--pure-white);
+        }
+
+        /* ========== SETTINGS MAIN ========== */
+        .settings-main {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 48px;
+            box-shadow: var(--box-shadow-md);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .settings-section h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 36px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .settings-section h2::before {
+            content: '';
+            width: 5px;
+            height: 28px;
+            background-color: var(--primary-black);
+            border-radius: 3px;
+        }
+
+        body.dark-mode .settings-section h2::before {
+            background-color: var(--pure-white);
+        }
+
+        /* ========== SETTINGS GROUP ========== */
+        .settings-group {
+            padding-bottom: 32px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-group:last-child {
+            border-bottom: none;
+        }
+
+        .settings-group h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .settings-group p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        /* ========== THEME SELECTOR ========== */
+        .theme-selector {
+            display: flex;
+            gap: 16px;
+        }
+
+        .theme-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 20px 28px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .theme-btn i {
+            font-size: 28px;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--primary-black);
+            color: var(--text-primary);
+        }
+
+        .theme-btn.active {
+            border-color: var(--primary-black);
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+        }
+
+        body.dark-mode .theme-btn.active {
+            background-color: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        /* ========== SETTINGS SELECT ========== */
+        .settings-select {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .settings-select:focus {
+            outline: none;
+            border-color: var(--primary-black);
+        }
+
+        /* ========== SETTINGS TOGGLE ========== */
+        .settings-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        .settings-toggle h3 {
+            margin-bottom: 4px;
+        }
+
+        .settings-toggle p {
+            margin-bottom: 0;
+        }
+
+        /* ========== TOGGLE SWITCH ========== */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 54px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-color);
+            transition: var(--transition);
+            border-radius: 30px;
+        }
+
+        .switch:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        input:checked + .switch {
+            background-color: var(--primary-black);
+        }
+
+        input:checked + .switch:before {
+            transform: translateX(24px);
+        }
+
+        /* ========== DANGER ZONE ========== */
+        .danger-zone {
+            background-color: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .danger-zone h3 {
+            color: var(--error-color);
+        }
+
+        /* ========== ABOUT LINKS ========== */
+        .settings-group ul {
+            list-style: none;
+        }
+
+        .settings-group li {
+            padding: 12px 0;
+        }
+
+        .settings-group a {
+            color: var(--primary-black);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .settings-group a:hover {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .settings-group a {
+            color: var(--pure-white);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .settings-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .settings-sidebar {
+                position: static;
+                display: flex;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0;
+                height: auto;
+            }
+
+            .settings-nav {
+                flex-direction: row;
+            }
+
+            .settings-link {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 16px 20px;
+                white-space: nowrap;
+            }
+
+            .settings-link.active {
+                border-bottom-color: var(--primary-black);
+            }
+
+            .settings-main {
+                padding: 36px 24px;
+            }
+
+            .settings-header h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .settings-header h1 {
+                font-size: 24px;
+            }
+
+            .settings-main {
+                padding: 24px 18px;
+            }
+
+            .theme-selector {
+                flex-direction: column;
+            }
+
+            .theme-btn {
+                width: 100%;
+            }
+
+            .settings-select {
+                max-width: 100%;
+            }
+
+            .settings-toggle {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-danger {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>Health Monitor</h2>
+                </div>
+                <div class="nav-links">
+                    <a href="user-dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="user-profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="settings.html" class="active"><i class="fas fa-cog"></i> Settings</a>
+                    <button class="btn-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="settings-container">
+        <div class="container">
+            <div class="settings-header">
+                <h1>Settings</h1>
+                <p>Manage your account and preferences</p>
+            </div>
+
+            <div class="settings-content">
+                <!-- Settings Sidebar -->
+                <aside class="settings-sidebar">
+                    <nav class="settings-nav">
+                        <a href="#general" class="settings-link active" data-section="general">
+                            <i class="fas fa-sliders-h"></i> General
+                        </a>
+                        <a href="#notifications" class="settings-link" data-section="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                        <a href="#privacy" class="settings-link" data-section="privacy">
+                            <i class="fas fa-shield-alt"></i> Privacy
+                        </a>
+                        <a href="#security" class="settings-link" data-section="security">
+                            <i class="fas fa-lock"></i> Security
+                        </a>
+                        <a href="#about" class="settings-link" data-section="about">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Settings Main -->
+                <main class="settings-main">
+                    <!-- General Settings -->
+                    <section id="general" class="settings-section active">
+                        <h2>General Settings</h2>
+                        
+                        <div class="settings-group">
+                            <h3>Theme</h3>
+                            <div class="theme-selector">
+                                <button class="theme-btn active" onclick="setTheme('dark')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Dark</span>
+                                </button>
+                                <button class="theme-btn" onclick="setTheme('light')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Light</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Language</h3>
+                            <select class="settings-select">
+                                <option selected>English</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>German</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Time Zone</h3>
+                            <select class="settings-select">
+                                <option>(UTC) Coordinated Universal Time</option>
+                                <option>(UTC-5) Eastern Time</option>
+                                <option>(UTC-6) Central Time</option>
+                                <option>(IST) Indian Standard Time</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- Notification Settings -->
+                    <section id="notifications" class="settings-section">
+                        <h2>Notifications</h2>
+                        
+                        <div class="settings-group">
+                            <div class="settings-toggle">
+                                <div>
+                                    <h3>Email Notifications</h3>
+                                    <p>Receive email updates</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="switch"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-toggle">
+                                <div>
+                                    <h3>Goal Notifications</h3>
+                                    <p>Get notified when you reach daily goals</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="switch"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-toggle">
+                                <div>
+                                    <h3>Health Alerts</h3>
+                                    <p>Alerts for abnormal health readings</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="switch"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-toggle">
+                                <div>
+                                    <h3>Report Reminders</h3>
+                                    <p>Reminders to upload medical reports</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Privacy Settings -->
+                    <section id="privacy" class="settings-section">
+                        <h2>Privacy</h2>
+                        
+                        <div class="settings-group">
+                            <div class="settings-toggle">
+                                <div>
+                                    <h3>Profile Visibility</h3>
+                                    <p>Allow others to see your profile</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="switch"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-toggle">
+                                <div>
+                                    <h3>Share Health Data</h3>
+                                    <p>Share your health data with doctors</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Security Settings -->
+                    <section id="security" class="settings-section">
+                        <h2>Security</h2>
+                        
+                        <div class="settings-group">
+                            <h3>Change Password</h3>
+                            <button class="btn-primary">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Two-Factor Authentication</h3>
+                            <p>Add extra security to your account</p>
+                            <button class="btn-primary">
+                                <i class="fas fa-shield-alt"></i> Enable 2FA
+                            </button>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Active Sessions</h3>
+                            <p>Manage your active sessions</p>
+                            <button class="btn-secondary">
+                                <i class="fas fa-sign-out-alt"></i> View All Sessions
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- About -->
+                    <section id="about" class="settings-section">
+                        <h2>About</h2>
+                        
+                        <div class="settings-group">
+                            <h3>Health Monitor v2.0.0</h3>
+                            <p>Your personal health assistant for better wellness management and medical document organization.</p>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Quick Links</h3>
+                            <ul>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Contact Support</a></li>
+                                <li><a href="#">Report a Bug</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="settings-group danger-zone">
+                            <h3>Danger Zone</h3>
+                            <p>Permanently delete your account and all associated data</p>
+                            <button class="btn-danger" onclick="confirmDeleteAccount()">
+                                <i class="fas fa-trash"></i> Delete Account
+                            </button>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Settings navigation
+        document.querySelectorAll('.settings-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                
+                document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+                
+                document.querySelectorAll('.settings-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function setTheme(theme) {
+            const isDark = theme === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            localStorage.setItem('theme', theme);
+            
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.theme-btn').classList.add('active');
+        }
+
+        function confirmDeleteAccount() {
+            if (confirm('Are you sure? This cannot be undone. Your account and all data will be permanently deleted.')) {
+                showToast('Account deletion initiated', 'warning');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#f59e0b';
+            
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background-color: ${bgColor};
+                color: white;
+                padding: 16px 28px;
+                border-radius: 8px;
+                font-weight: 600;
+                z-index: 9999;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Health Monitor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ========================================
+           DASHBOARD - PREMIUM STYLING
+           Color Scheme: Grey, Black, White with Dark Mode
+           ======================================== */
+
+        :root {
+            /* Light Mode */
+            --primary-black: #000000;
+            --secondary-black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --charcoal: #2d2d2d;
+            --medium-grey: #4a4a4a;
+            --light-grey: #7a7a7a;
+            --pale-grey: #a8a8a8;
+            --silver: #d1d1d1;
+            --off-white: #f5f5f5;
+            --pure-white: #ffffff;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --text-primary: #1a1a1a;
+            --text-secondary: #7a7a7a;
+            --border-color: #d1d1d1;
+            --card-bg: #ffffff;
+            
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --box-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+            --box-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --box-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a8a8a8;
+            --border-color: #2d2d2d;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .landing-nav {
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow-sm);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .nav-brand i {
+            font-size: 28px;
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .nav-brand i {
+            color: var(--pure-white);
+        }
+
+        .nav-brand h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-black);
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .nav-brand h2 {
+            color: var(--pure-white);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .nav-links a:hover {
+            color: var(--pure-white);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-black);
+            transition: width 0.3s ease;
+        }
+
+        body.dark-mode .nav-links a::after {
+            background-color: var(--pure-white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-secondary);
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .theme-toggle:hover {
+            color: var(--pure-white);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-link:hover {
+            color: var(--error-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            padding: 12px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--charcoal);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-md);
+        }
+
+        body.dark-mode .btn-primary {
+            background-color: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .btn-primary:hover {
+            background-color: var(--off-white);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* ========== DASHBOARD HEADER ========== */
+        .dashboard-container {
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+        }
+
+        .dashboard-header {
+            background-color: var(--bg-secondary);
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .dashboard-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* ========== HEALTH CARDS ========== */
+        .health-cards-section {
+            padding: 60px 0;
+        }
+
+        .health-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .health-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .health-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-lg);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .health-card:hover {
+            border-color: var(--pure-white);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .card-header i {
+            font-size: 28px;
+            color: var(--primary-black);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        body.dark-mode .card-header i {
+            color: var(--pure-white);
+        }
+
+        .card-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .value {
+            color: var(--pure-white);
+        }
+
+        .unit {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .status {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--success-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--bg-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary-black);
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        body.dark-mode .progress {
+            background-color: var(--pure-white);
+        }
+
+        /* ========== GOALS SECTION ========== */
+        .goals-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .goals-section h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .goal-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .goal-card:hover {
+            box-shadow: var(--box-shadow-lg);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .goal-card:hover {
+            border-color: var(--pure-white);
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .goal-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .goal-percentage {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-black);
+            background-color: var(--bg-secondary);
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        body.dark-mode .goal-percentage {
+            color: var(--pure-white);
+        }
+
+        .progress-bar.large {
+            height: 8px;
+            margin-bottom: 12px;
+        }
+
+        .goal-info {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ========== QUICK ACTIONS ========== */
+        .quick-actions-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .quick-actions-section h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .action-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-lg);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .action-card:hover {
+            border-color: var(--pure-white);
+        }
+
+        .action-card i {
+            font-size: 48px;
+            color: var(--primary-black);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        body.dark-mode .action-card i {
+            color: var(--pure-white);
+        }
+
+        .action-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== RECENT REPORTS ========== */
+        .recent-reports-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .recent-reports-section h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .reports-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .report-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .report-item:hover {
+            box-shadow: var(--box-shadow-md);
+        }
+
+        .report-item i {
+            font-size: 32px;
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .report-item i {
+            color: var(--pure-white);
+        }
+
+        .report-info {
+            flex: 1;
+        }
+
+        .report-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .report-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .slide-up {
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .card-enter-1 { animation-delay: 0.1s; }
+        .card-enter-2 { animation-delay: 0.2s; }
+        .card-enter-3 { animation-delay: 0.3s; }
+        .card-enter-4 { animation-delay: 0.4s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== TOAST NOTIFICATION ========== */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: var(--box-shadow-lg);
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .toast.warning {
+            border-left: 4px solid var(--warning-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-primary);
+                flex-direction: column;
+                gap: 0;
+                padding: 20px;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.active {
+                max-height: 500px;
+            }
+
+            .nav-links a {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-controls {
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                flex-direction: row;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 24px;
+            }
+
+            .health-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand h2 {
+                font-size: 20px;
+            }
+
+            .dashboard-header {
+                padding: 30px 0;
+            }
+
+            .dashboard-header h1 {
+                font-size: 20px;
+            }
+
+            .health-cards-section {
+                padding: 40px 0;
+            }
+
+            .goals-section {
+                padding: 40px 0;
+            }
+
+            .quick-actions-section {
+                padding: 40px 0;
+            }
+
+            .recent-reports-section {
+                padding: 40px 0;
+            }
+
+            .card-header i {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+
+            .value {
+                font-size: 28px;
+            }
+
+            .report-item {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>Health Monitor</h2>
+                </div>
+                <div class="nav-links">
+                    <a href="user-dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="user-profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="upload-reports.html"><i class="fas fa-upload"></i> Upload</a>
+                    <a href="user-reports.html"><i class="fas fa-file-medical"></i> Reports</a>
+                    <a href="heath-analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+                    <a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a>
+                    <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <div>
+                        <h1>Welcome, <span data-user-name>User</span>!</h1>
+                        <p>Track your health metrics in real-time</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-primary" onclick="location.href='upload.html'">
+                            <i class="fas fa-upload"></i> Upload Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Health Cards -->
+        <section class="health-cards-section">
+            <div class="container">
+                <div class="health-cards-grid">
+                    <div class="health-card slide-up card-enter-1">
+                        <div class="card-header">
+                            <i class="fas fa-heart"></i>
+                            <h3>Heart Rate</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="value" data-health="heart-rate">72</div>
+                            <div class="unit">bpm</div>
+                            <div class="status">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="health-card slide-up card-enter-2">
+                        <div class="card-header">
+                            <i class="fas fa-shoe-prints"></i>
+                            <h3>Steps</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="value" data-health="steps">5200</div>
+                            <div class="unit">steps</div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 52%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-card slide-up card-enter-3">
+                        <div class="card-header">
+                            <i class="fas fa-fire"></i>
+                            <h3>Calories</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="value" data-health="calories">180</div>
+                            <div class="unit">kcal</div>
+                            <div class="status">Good</div>
+                        </div>
+                    </div>
+
+                    <div class="health-card slide-up card-enter-4">
+                        <div class="card-header">
+                            <i class="fas fa-road"></i>
+                            <h3>Distance</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="value" data-health="distance">3.2</div>
+                            <div class="unit">km</div>
+                            <div class="status">Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals Progress -->
+        <section class="goals-section">
+            <div class="container">
+                <h2>Today's Goals Progress</h2>
+                <div class="goals-grid">
+                    <div class="goal-card slide-up card-enter-1">
+                        <div class="goal-header">
+                            <h3>Steps Goal</h3>
+                            <span class="goal-percentage">52%</span>
+                        </div>
+                        <div class="progress-bar large">
+                            <div class="progress" style="width: 52%"></div>
+                        </div>
+                        <div class="goal-info">
+                            <span>5,200 / 10,000 steps</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card slide-up card-enter-2">
+                        <div class="goal-header">
+                            <h3>Calories Goal</h3>
+                            <span class="goal-percentage">45%</span>
+                        </div>
+                        <div class="progress-bar large">
+                            <div class="progress" style="width: 45%"></div>
+                        </div>
+                        <div class="goal-info">
+                            <span>180 / 400 kcal</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card slide-up card-enter-3">
+                        <div class="goal-header">
+                            <h3>Water Intake</h3>
+                            <span class="goal-percentage">60%</span>
+                        </div>
+                        <div class="progress-bar large">
+                            <div class="progress" style="width: 60%"></div>
+                        </div>
+                        <div class="goal-info">
+                            <span>3 / 5 glasses</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card slide-up card-enter-4">
+                        <div class="goal-header">
+                            <h3>Sleep Goal</h3>
+                            <span class="goal-percentage">75%</span>
+                        </div>
+                        <div class="progress-bar large">
+                            <div class="progress" style="width: 75%"></div>
+                        </div>
+                        <div class="goal-info">
+                            <span>6 / 8 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-section">
+            <div class="container">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <a href="profile.html" class="action-card">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Edit Profile</h3>
+                        <p>Update your personal information</p>
+                    </a>
+                    <a href="upload.html" class="action-card">
+                        <i class="fas fa-file-upload"></i>
+                        <h3>Upload Report</h3>
+                        <p>Share medical reports</p>
+                    </a>
+                    <a href="reports.html" class="action-card">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>View Reports</h3>
+                        <p>Check past reports</p>
+                    </a>
+                    <a href="analytics.html" class="action-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Analytics</h3>
+                        <p>View health trends</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reports -->
+        <section class="recent-reports-section">
+            <div class="container">
+                <h2>Recent Reports</h2>
+                <div id="recentReportsList" class="reports-list">
+                    <div class="report-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="report-info">
+                            <h4>Blood Test Report</h4>
+                            <p>Uploaded on Oct 20, 2025</p>
+                        </div>
+                        <button class="btn-sm btn-primary">View</button>
+                    </div>
+                    <div class="report-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="report-info">
+                            <h4>X-Ray Report</h4>
+                            <p>Uploaded on Oct 15, 2025</p>
+                        </div>
+                        <button class="btn-sm btn-primary">View</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-container"></div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            
+            themeToggle.innerHTML = isDarkMode ? 
+                '<i class="fas fa-sun"></i>' : 
+                '<i class="fas fa-moon"></i>';
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.getElementById('toast').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // Get user name from localStorage
+        function loadUserName() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const userName = document.querySelector('[data-user-name]');
+            if (userName) {
+                userName.textContent = user.name || 'User';
+            }
+        }
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadUserName);
+    </script>
+</body>
+</html>

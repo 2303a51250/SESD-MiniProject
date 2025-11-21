@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Health Monitor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ========================================
+           NOTIFICATIONS PAGE - PREMIUM STYLING
+           Color Scheme: Grey, Black, White with Dark Mode
+           ======================================== */
+
+        :root {
+            --primary-black: #000000;
+            --secondary-black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --charcoal: #2d2d2d;
+            --medium-grey: #4a4a4a;
+            --light-grey: #7a7a7a;
+            --pale-grey: #a8a8a8;
+            --silver: #d1d1d1;
+            --off-white: #f5f5f5;
+            --pure-white: #ffffff;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9f9f9;
+            --text-primary: #1a1a1a;
+            --text-secondary: #7a7a7a;
+            --border-color: #e5e5e5;
+            --card-bg: #ffffff;
+            
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --box-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --box-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --box-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark-mode {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --border-color: #2a2a2a;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .landing-nav {
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow-sm);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .nav-brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-brand i {
+            font-size: 32px;
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .nav-brand i {
+            color: var(--pure-white);
+        }
+
+        .nav-brand h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-black);
+            letter-spacing: -0.8px;
+        }
+
+        body.dark-mode .nav-brand h2 {
+            color: var(--pure-white);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-black);
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        body.dark-mode .nav-links a.active {
+            color: var(--pure-white);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .btn-link:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-sm:hover {
+            background-color: var(--charcoal);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-md);
+        }
+
+        body.dark-mode .btn-sm {
+            background-color: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        /* ========== NOTIFICATIONS HEADER ========== */
+        .notifications-container {
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            padding-bottom: 60px;
+        }
+
+        .notifications-header {
+            background-color: var(--bg-secondary);
+            padding: 50px 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notifications-header h1 {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* ========== NOTIFICATION TABS ========== */
+        .notification-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-black);
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .tab-btn.active {
+            background-color: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        /* ========== NOTIFICATIONS LIST ========== */
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .notification-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow-sm);
+        }
+
+        .notification-item:hover {
+            box-shadow: var(--box-shadow-md);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .notification-item:hover {
+            border-color: var(--pure-white);
+        }
+
+        .notification-item.unread {
+            background-color: rgba(0, 0, 0, 0.02);
+            border-color: var(--primary-black);
+        }
+
+        body.dark-mode .notification-item.unread {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .notification-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            font-size: 24px;
+            color: var(--primary-black);
+        }
+
+        body.dark-mode .notification-icon {
+            color: var(--pure-white);
+        }
+
+        .notification-icon.alert {
+            color: var(--warning-color);
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .notification-icon.success {
+            color: var(--success-color);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .notification-icon.error {
+            color: var(--error-color);
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .notification-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 4px;
+            opacity: 0;
+        }
+
+        .notification-item:hover .notification-close {
+            opacity: 1;
+        }
+
+        .notification-close:hover {
+            color: var(--error-color);
+            transform: rotate(90deg);
+        }
+
+        /* ========== EMPTY STATE ========== */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--card-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: var(--text-secondary);
+            opacity: 0.5;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .notifications-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .notifications-header h1 {
+                font-size: 28px;
+            }
+
+            .notification-tabs {
+                gap: 8px;
+            }
+
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .notification-item {
+                padding: 20px;
+                gap: 16px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-primary);
+                flex-direction: column;
+                gap: 0;
+                padding: 20px;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.active {
+                max-height: 500px;
+            }
+
+            .nav-links a {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .notifications-header h1 {
+                font-size: 24px;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .btn-sm {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .notification-item {
+                padding: 16px;
+            }
+
+            .notification-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .notification-content h3 {
+                font-size: 15px;
+            }
+
+            .notification-content p {
+                font-size: 13px;
+            }
+
+            .empty-state {
+                padding: 60px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>Health Monitor</h2>
+                </div>
+                <div class="nav-links">
+                    <a href="user-dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="user-profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="upload-reports.html"><i class="fas fa-upload"></i> Upload</a>
+                    <a href="user-reports.html"><i class="fas fa-file-medical"></i> Reports</a>
+                    <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+                    <a href="notifications.html" class="active"><i class="fas fa-bell"></i> Notifications</a>
+                    <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                    <button class="btn-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="notifications-container">
+        <div class="container">
+            <div class="notifications-header">
+                <h1>Notifications</h1>
+                <div class="header-actions">
+                    <button class="btn-sm" id="markAllRead">
+                        <i class="fas fa-check-double"></i> Mark All as Read
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="notification-tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="unread">Unread</button>
+                <button class="tab-btn" data-filter="alerts">Alerts</button>
+                <button class="tab-btn" data-filter="reminders">Reminders</button>
+            </div>
+
+            <!-- Notifications List -->
+            <div id="notificationsList" class="notifications-list">
+                <!-- Sample Notification - Unread -->
+                <div class="notification-item unread" data-type="success">
+                    <div class="notification-icon success">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Health Goal Achieved!</h3>
+                        <p>You've reached 10,000 steps today. Great job keeping up with your fitness routine!</p>
+                        <span class="notification-time">2 hours ago</span>
+                    </div>
+                    <button class="notification-close" onclick="this.closest('.notification-item').remove();">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Sample Notification - Alert -->
+                <div class="notification-item" data-type="alert">
+                    <div class="notification-icon alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Heart Rate Alert</h3>
+                        <p>Your heart rate is higher than usual. Consider taking a break and resting for a while.</p>
+                        <span class="notification-time">5 hours ago</span>
+                    </div>
+                    <button class="notification-close" onclick="this.closest('.notification-item').remove();">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Sample Notification - Info -->
+                <div class="notification-item" data-type="info">
+                    <div class="notification-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Report Processed</h3>
+                        <p>Your blood test report has been analyzed successfully. View results in your reports section.</p>
+                        <span class="notification-time">1 day ago</span>
+                    </div>
+                    <button class="notification-close" onclick="this.closest('.notification-item').remove();">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Sample Notification - Reminder -->
+                <div class="notification-item" data-type="reminder">
+                    <div class="notification-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Medication Reminder</h3>
+                        <p>Time to take your daily medication. Make sure to stay on schedule for better health.</p>
+                        <span class="notification-time">2 days ago</span>
+                    </div>
+                    <button class="notification-close" onclick="this.closest('.notification-item').remove();">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Sample Notification - Success -->
+                <div class="notification-item" data-type="success">
+                    <div class="notification-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Weekly Summary Ready</h3>
+                        <p>Your weekly health summary is now available. Check your analytics for detailed insights.</p>
+                        <span class="notification-time">3 days ago</span>
+                    </div>
+                    <button class="notification-close" onclick="this.closest('.notification-item').remove();">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty State (hidden initially) -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <h3>No notifications</h3>
+                <p>You're all caught up! Check back later for updates.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme support
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Tab filtering
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+                
+                // Update active tab
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Filter notifications
+                const items = document.querySelectorAll('.notification-item');
+                let visibleCount = 0;
+
+                items.forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'flex';
+                        visibleCount++;
+                    } else if (filter === 'unread') {
+                        item.style.display = item.classList.contains('unread') ? 'flex' : 'none';
+                        if (item.classList.contains('unread')) visibleCount++;
+                    } else if (filter === 'alerts') {
+                        item.style.display = item.dataset.type === 'alert' ? 'flex' : 'none';
+                        if (item.dataset.type === 'alert') visibleCount++;
+                    } else if (filter === 'reminders') {
+                        item.style.display = item.dataset.type === 'reminder' ? 'flex' : 'none';
+                        if (item.dataset.type === 'reminder') visibleCount++;
+                    }
+                });
+
+                // Show/hide empty state
+                document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+            });
+        });
+
+        // Mark all as read
+        document.getElementById('markAllRead').addEventListener('click', function() {
+            document.querySelectorAll('.notification-item.unread').forEach(item => {
+                item.classList.remove('unread');
+            });
+            showToast('All notifications marked as read', 'success');
+        });
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6';
+            
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background-color: ${bgColor};
+                color: white;
+                padding: 16px 28px;
+                border-radius: 8px;
+                font-weight: 600;
+                z-index: 9999;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
